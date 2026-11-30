@@ -2,8 +2,6 @@
 
 Course project: TI508M/TI608M, Introduction to Machine Learning. Authors: Olivia Baudet, Paolo, Garance.
 
-Educational project: this is not a validated medical tool.
-
 Contents: 1 Introduction · 2 Data · 3 Exploration · 4 Preprocessing · 5 Methods · 6 Evaluation protocol · 7 Results · 8 Discussion · 9 Limitations and ethics · 10 Recommendations · 11 Reproducibility · Appendix · Verification
 
 ---
@@ -26,7 +24,7 @@ Clustering therefore contains a signal (cluster 1 combines many prior outpatient
 
 ![PCA projection colored by K-Means cluster (k=3)](../results/figures/kmeans_clusters_pca.png)
 
-*Figure 1 — The three clusters form contiguous regions, with no clear separation in the (PC1, PC2) plane; only the high-PC2 zone is somewhat more isolated.*
+*Figure 1 - The three clusters form contiguous regions, with no clear separation in the (PC1, PC2) plane; only the high-PC2 zone is somewhat more isolated.*
 
 ---
 
@@ -52,7 +50,7 @@ The EDA (`code/01_explore_data.py`, `results/eda_summary.txt`) covers the full f
 
 ![Correlations](../results/figures/eda_correlation_heatmap.png)
 
-*Figure 2 — Correlation matrix of the numeric variables and the target; the "target" row is almost uniformly close to 0, except for `number_inpatient`.*
+*Figure 2 - Correlation matrix of the numeric variables and the target; the "target" row is almost uniformly close to 0, except for `number_inpatient`.*
 
 **30-day readmission rate by category** (`eda_summary.txt`):
 
@@ -71,7 +69,7 @@ The clearest differences concern the discharge disposition (`discharge_dispositi
 
 ![Rate by category](../results/figures/eda_rate_by_category.png)
 
-*Figure 3 — 30-day readmission rate by category for the categorical variables.*
+*Figure 3 - 30-day readmission rate by category for the categorical variables.*
 
 Other EDA figures are available: `eda_missing_values.png`, `eda_numeric_by_target.png`, `readmission_distribution.png`.
 
@@ -79,7 +77,7 @@ Other EDA figures are available: `eda_missing_values.png`, `eda_numeric_by_targe
 
 ![Variance explained by the PCA](../results/figures/pca_explained_variance.png)
 
-*Figure 4 — Variance explained per component (numerical values in `clustering_summary.txt`).*
+*Figure 4 - Variance explained per component (numerical values in `clustering_summary.txt`).*
 
 ---
 
@@ -102,28 +100,28 @@ The clusters (section 1) use a separate preprocessing (`log1p` + `StandardScaler
 
 The project explicitly encourages techniques not covered in class; we use them and explain them.
 
-| Method | Covered in class? | Role in the project |
-|---|---|---|
-| `StandardScaler` | Yes | Scaling of numeric variables |
-| KNN | Yes, for regression only | Used here for classification (not covered in class) |
-| K-Means | Yes | Exploratory clustering (k=3) |
-| PCA | Yes | Projection and explained variance (exploration) |
-| Silhouette | Yes | Choice of k and cluster quality |
-| Train / validation / test | Yes (concept) | Split; validation is done by CV on the training set |
-| Cross-validation | Mentioned | Estimate the variability of scores (5 folds) |
-| Logistic regression | No | Linear baseline model |
-| Decision tree | No | Interpretable, non-linear model |
-| Random forest | No | Ensemble of trees |
-| HistGradientBoosting | No | Tree boosting |
-| Confusion matrix, precision / recall / F1 | No | Classification metrics |
-| ROC-AUC, PR-AUC | No | Threshold-independent metrics |
-| `GroupKFold` | No | CV without sharing patients across folds |
-| `RandomizedSearchCV` | No | Hyperparameter tuning |
-| `class_weight` | No | Compensate for imbalance |
-| Decision threshold | No | Precision / recall trade-off |
-| One-hot, imputation | No | Feature preparation |
+| Method                                    | Role in the project                                 |
+| ----------------------------------------- | --------------------------------------------------- |
+| `StandardScaler`                          | Scaling of numeric variables                        |
+| KNN                                       | Used here for classification (not covered in class) |
+| K-Means                                   | Exploratory clustering (k=3)                        |
+| PCA                                       | Projection and explained variance (exploration)     |
+| Silhouette                                | Choice of k and cluster quality                     |
+| Train / validation / test                 | Split; validation is done by CV on the training set |
+| Cross-validation                          | Estimate the variability of scores (5 folds)        |
+| Logistic regression                       | Linear baseline model                               |
+| Decision tree                             | Interpretable, non-linear model                     |
+| Random forest                             | Ensemble of trees                                   |
+| HistGradientBoosting                      | Tree boosting                                       |
+| Confusion matrix, precision / recall / F1 | Classification metrics                              |
+| ROC-AUC, PR-AUC                           | Threshold-independent metrics                       |
+| `GroupKFold`                              | CV without sharing patients across folds            |
+| `RandomizedSearchCV`                      | Hyperparameter tuning                               |
+| `class_weight`                            | Compensate for imbalance                            |
+| Decision threshold                        | Precision / recall trade-off                        |
+| One-hot, imputation                       | Feature preparation                                 |
 
-**Explanations of the notions not covered in class.**
+**Explanations of the notions not covered in class found on internet.**
 
 - **Logistic regression**: linear model that estimates a readmission probability from a weighted combination of the features. The parameter `C` controls regularization (the smaller `C`, the more constrained the model).
 - **Decision tree**: sequence of questions "feature > threshold?" that splits the data; its depth (`max_depth`) and minimum leaf size (`min_samples_leaf`) limit overfitting.
@@ -154,7 +152,7 @@ The project explicitly encourages techniques not covered in class; we use them a
 
 ## 7. Results
 
-### 7.1 Baseline models on the test set (threshold 0.5) — `model_comparison.csv`
+### 7.1 Baseline models on the test set (threshold 0.5) - `model_comparison.csv`
 
 | Model | Accuracy | Precision (class 1) | Recall (class 1) | F1 (class 1) | Balanced acc. | ROC-AUC | PR-AUC |
 |---|---|---|---|---|---|---|---|
@@ -164,7 +162,7 @@ The project explicitly encourages techniques not covered in class; we use them a
 | Decision Tree | 0.592 | 0.155 | 0.596 | 0.246 | 0.594 | 0.625 | 0.185 |
 | KNN (k=5) | 0.879 | 0.265 | 0.045 | 0.076 | 0.515 | 0.563 | 0.137 |
 
-### 7.2 5-fold grouped cross-validation on the training set (baseline models) — `cv_results.csv`
+### 7.2 5-fold grouped cross-validation on the training set (baseline models) - `cv_results.csv`
 
 | Model | Train rows | F1 | ROC-AUC | PR-AUC | Recall | Precision |
 |---|---|---|---|---|---|---|
@@ -178,9 +176,9 @@ The project explicitly encourages techniques not covered in class; we use them a
 
 ![Cross-validation comparison](../results/figures/cv_comparison.png)
 
-*Figure 5 — Means and standard deviations in CV. The error bars of HGB, RF and LR overlap on most metrics, except ROC-AUC between LR and HGB and recall between RF and HGB; KNN (20,000 rows) is clearly behind on F1, ROC-AUC, PR-AUC and recall.*
+*Figure 5 - Means and standard deviations in CV. The error bars of HGB, RF and LR overlap on most metrics, except ROC-AUC between LR and HGB and recall between RF and HGB; KNN (20,000 rows) is clearly behind on F1, ROC-AUC, PR-AUC and recall.*
 
-### 7.3 Tuned models on the test set — `tuned_comparison.csv`
+### 7.3 Tuned models on the test set - `tuned_comparison.csv`
 
 Selected hyperparameters (`best_params.json`, search score = PR-AUC on the subsample):
 
@@ -214,11 +212,11 @@ ROC-AUC and PR-AUC do not depend on the threshold: they are identical for the tw
 
 ![ROC curves](../results/figures/roc_curves_test.png)
 
-*Figure 6 — ROC curves on the test set. The baseline and tuned (dashed) models of LR, RF and HGB are almost superimposed, clearly above the diagonal but far from the ideal curve. The tree and KNN are below; the baseline KNN curve is angular (few distinct score values).*
+*Figure 6 - ROC curves on the test set. The baseline and tuned (dashed) models of LR, RF and HGB are almost superimposed, clearly above the diagonal but far from the ideal curve. The tree and KNN are below; the baseline KNN curve is angular (few distinct score values).*
 
 ![Precision-recall curves](../results/figures/pr_curves_test.png)
 
-*Figure 7 — Precision-recall curves on the test set. Precision falls back toward the prevalence (about 0.11) as recall increases; it exceeds 0.4 only at very low recall. The baseline KNN curve is staircase-shaped.*
+*Figure 7 - Precision-recall curves on the test set. Precision falls back toward the prevalence (about 0.11) as recall increases; it exceeds 0.4 only at very low recall. The baseline KNN curve is staircase-shaped.*
 
 ### 7.5 Confusion matrices
 
@@ -226,21 +224,21 @@ The confusion matrices are in `results/figures/*_confusion_matrix.png` (baseline
 
 ![HGB](../results/figures/hist_gradient_boosting_confusion_matrix.png)
 
-*Figure 8 — HistGradientBoosting (baseline): a compromise between false positives and false negatives (recall 0.571, precision 0.181).*
+*Figure 8 - HistGradientBoosting (baseline): a compromise between false positives and false negatives (recall 0.571, precision 0.181).*
 
 ![KNN](../results/figures/knn_confusion_matrix.png)
 
-*Figure 9 — Baseline KNN: almost all stays are classified "no readmission" (recall 0.045).*
+*Figure 9 - Baseline KNN: almost all stays are classified "no readmission" (recall 0.045).*
 
 ### 7.6 Feature importance
 
 ![RF importance](../results/figures/feature_importance_random_forest.png)
 
-*Figure 10 — Baseline random forest, 15 most important features (impurity-based importance). `number_inpatient` dominates (about 0.13), far ahead of `discharge_disposition_id_1` (about 0.04), `num_medications`, `time_in_hospital` and `number_emergency` (about 0.027 to 0.033). Values read from the chart, not saved in a file.*
+*Figure 10 - Baseline random forest, 15 most important features (impurity-based importance). `number_inpatient` dominates (about 0.13), far ahead of `discharge_disposition_id_1` (about 0.04), `num_medications`, `time_in_hospital` and `number_emergency` (about 0.027 to 0.033). Values read from the chart, not saved in a file.*
 
 ![LR coefficients](../results/figures/feature_importance_logistic_regression.png)
 
-*Figure 11 — Logistic regression, extreme coefficients: the chart is dominated by rare diagnosis codes (`diag_1_643`, `diag_3_537`, etc.) with coefficients of about ±1.5 to ±2.1. These categories are very rare in the training set (3 to 6 stays for the largest positive coefficients, for example `diag_1_643`: 4; 26 to 48 for the negative ones shown): these coefficients are unstable (baseline logistic regression, C=1; they are not those of the tuned model, C=0.01, which is more strongly regularized) and must not be read as risk factors.*
+*Figure 11 - Logistic regression, extreme coefficients: the chart is dominated by rare diagnosis codes (`diag_1_643`, `diag_3_537`, etc.) with coefficients of about ±1.5 to ±2.1. These categories are very rare in the training set (3 to 6 stays for the largest positive coefficients, for example `diag_1_643`: 4; 26 to 48 for the negative ones shown): these coefficients are unstable (baseline logistic regression, C=1; they are not those of the tuned model, C=0.01, which is more strongly regularized) and must not be read as risk factors.*
 
 ---
 
@@ -330,7 +328,7 @@ Rerun `04` and `05` after `07` to include the tuned models in the confusion matr
 
 ---
 
-## Appendix — Files in `results/`
+## Appendix - Files in `results/`
 
 | File | Content |
 |---|---|
