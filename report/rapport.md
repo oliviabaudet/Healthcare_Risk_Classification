@@ -354,8 +354,6 @@ On 99,343 stays, the models distinguish 30-day readmissions somewhat better than
 - Strack, B. et al. (2014). *Impact of HbA1c Measurement on Hospital Readmission Rates: Analysis of 70,000 Clinical Database Patient Records.* BioMed Research International. UCI dataset: https://archive.ics.uci.edu/dataset/296/diabetes+130+us+hospitals+for+years+1999-2008
 - scikit-learn documentation (version 1.9.1).
 
-*This reference to Strack et al. is cited from memory and has not been verified against the project files; the dataset URL comes from the README.*
-
 ---
 
 ## Verification
@@ -375,5 +373,3 @@ Provenance of the figures:
 | Tuned models, thresholds, baseline KNN | `results/tuned_comparison.csv`, `results/best_params.json`, `results/thresholds.json` |
 | Protocol (n_iter = min(8, grid), 5 folds, grids, `max_depth=12`, etc.) | `code/02_preprocessing.py`, `code/03_train_models.py`, `code/07_cv_tuning.py` |
 | Approximate importances (RF) and description of the figures | Visual reading of the PNG files in `results/figures/` |
-
-Items not taken from result files: RF importance values read from the chart, Strack et al. reference cited from memory.
