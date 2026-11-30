@@ -32,7 +32,7 @@ Effect on test ROC-AUC (base → tuned):
 │ KNN                 │ 0.563 │ 0.624 │
 └─────────────────────┴───────┴───────┘
 
-Say it plainly: tuning helped a little, and not for everyone. HGB did not improve at all. The gains for LR, forest and HGB are about as small as the normal variation between cross-validation folds (about 0.010).
+Tuning helped a little, and not for everyone. HGB did not improve at all. The gains for LR, forest and HGB are about as small as the normal variation between cross-validation folds (about 0.010).
 
 Threshold: the model gives each stay a probability. We predict "1" above a cut-off. The default is 0.5, and we also found an optimized cut-off.
 
