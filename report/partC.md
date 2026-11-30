@@ -39,16 +39,15 @@ Threshold: the model gives each stay a probability. We predict "1" above a cut-o
 - We chose the cut-off on the training data only, never on the test set. That keeps the test fair.
 - The threshold does not change how patients are ranked, so the AUC stays the same.
 - It only moves the trade-off. Recall goes down, precision goes up, and F1 barely moves (+0.002 to +0.009).
-- Do not say the threshold "improves the model". Say it "moves the trade-off".
 
-KNN detail: tuned KNN at 0.5 raises only 40 alerts out of 19,802 stays (recall 0.009). That is not a bug. With the optimized threshold (0.117), recall is 0.535 and F1 is 0.245. KNN was also trained on only 20,000 rows.
+Tuned KNN at 0.5 raises only 40 alerts out of 19,802 stays (recall 0.009). That is not a bug. With the optimized threshold (0.117), recall is 0.535 and F1 is 0.245. KNN was also trained on only 20,000 rows.
 
 Slide 11: Feature importance
 
 - In the random forest, number_inpatient (number of earlier hospital stays) dominates, at about 0.13. The next variable, discharge_disposition_id_1, is at about 0.04.
 - It is also the variable most correlated with the target (r = 0.165). This matches what Member A showed.
 - The LR coefficients with the largest values belong to very rare diagnosis codes (3 to 6 stays). They are unstable and are not risk factors.
-- These are associations, never causes. Do not say that earlier stays "cause" readmission.
+- These are associations, never causes.
 
 Slide 12: Reading the results with caution
 
